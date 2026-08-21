@@ -29,6 +29,10 @@ function isValidLink(value:string) {
 export function isUrl(value:any) {
   return (
     typeof value === 'string' &&
+    // A single URL token only — reject multi-line / whitespace-containing
+    // blobs (e.g. "url\n[likely official]\nsource") so the whole cell isn't
+    // swallowed into one <a>. new URL() otherwise accepts such blobs.
+    !/\s/.test(value) &&
     (value.startsWith('http://') || value.startsWith('https://')) && isValidLink(value)
   )
 }

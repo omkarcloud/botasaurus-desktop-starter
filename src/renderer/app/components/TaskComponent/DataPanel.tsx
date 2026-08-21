@@ -33,6 +33,26 @@ const DataPanel = ({ response, fields }) => {
           return value ? 'True' : 'False'
         }
 
+        // Multi-line text (e.g. social/email fields with sources): render each
+        // line, linkifying only the lines that are URLs, and keep the breaks.
+        if (typeof value === 'string' && value.includes('\n')) {
+          return (
+            <div style={{ whiteSpace: 'pre-wrap' }}>
+              {value.split('\n').map((line, i) => (
+                <div key={i}>
+                  {isUrl(line) ? (
+                    <EuiLink target={'_blank'} href={line}>
+                      {line}
+                    </EuiLink>
+                  ) : (
+                    line || ' '
+                  )}
+                </div>
+              ))}
+            </div>
+          )
+        }
+
         if (isUrl(value)) {
           return (
             <EuiLink target={'_blank'} href={value}>
